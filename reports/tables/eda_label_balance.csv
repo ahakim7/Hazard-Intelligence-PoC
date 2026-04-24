@@ -1,0 +1,4 @@
+label,positive_count,positive_rate_percent
+is_button_second,890,0.6486
+is_within_30s_of_button,2292,1.6703
+is_within_60s_of_button,3090,2.2519

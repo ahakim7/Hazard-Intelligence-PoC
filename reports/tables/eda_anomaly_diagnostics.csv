@@ -1,0 +1,5 @@
+metric,value
+anomaly_threshold,29.885113415559253
+anomaly_rate_overall,0.020004664111122446
+anomaly_rate_within_30s,0.013961605584642234
+anomaly_rate_outside_30s,0.020107318085469072
