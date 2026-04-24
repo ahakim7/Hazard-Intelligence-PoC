@@ -1,150 +1,90 @@
-# Hazard Intelligence PoC
+# 🚗 Road Hazard Intelligence System (Industry Project)
 
-This repository contains the full proof-of-concept used for the hazard-intelligence project:
+## 👤 My Role & Contribution
 
-- raw source exports from the data collection device
-- notebook-based research and experimentation
-- reproducible model benchmarking scripts
-- a Streamlit website for showcasing the data, findings, models, and map replay
+This project was developed in collaboration with a real-world industry partner as part of a university group project.
 
-The goal is not only to open the final website, but also to let another person understand how the PoC was built and rerun the key steps from inside this repository.
+My contributions focused on the **data pipeline, machine learning models, and hazard prediction system**, including:
 
-## Repository Layout
+* Built the **master dataset** by merging multiple raw sensor sources (vehicle, environmental, and event data)
+* Designed and implemented **hazard prediction models** (Random Forest, XGBoost)
+* Developed a **pre-hazard prediction system** to estimate risk before events occur
+* Performed **anomaly detection** to identify unusual driving or road conditions
+* Implemented **hazard classification** using both rule-based logic and ML outputs
+* Applied **K-Means clustering** for labeling and pattern discovery in route data
+* Engineered **hazard time windows** for better temporal modeling
+* Contributed to **interactive visualizations**, including:
 
-- `app.py`
-  Streamlit showcase site for the final project outcome.
-- `data/`
-  Raw exports plus derived datasets used by notebooks, scripts, and the app.
-- `notebooks/`
-  Research and PoC notebooks, including the main pipeline notebooks and supporting experiments.
-- `reports/figures/`
-  Generated charts used in the website and analysis.
-- `reports/tables/`
-  Generated summary tables used in the website and analysis.
-- `scripts/benchmark_hazard_models.py`
-  Reproducible model comparison for 30-second and 60-second hazard windows.
-- `scripts/build_exhibition_assets.py`
-  Builds website-ready summary tables and figures from the benchmark outputs.
-- `scripts/data_import.py`
-  Helper for loading the raw `flic`, `g`, and `md30` source exports.
+  * Hazard event analysis
+  * Map-based hazard replay
+  * Risk distribution dashboards
 
-## Data Included
+---
 
-The repository now contains both the base source files and the main derived artifacts used by the app.
+## 🚀 Project Overview
 
-### Raw source exports
+This project analyzes real-world vehicle and environmental sensor data to **predict and explain road hazards**.
 
-- `data/flic_button_data_export_20251110.csv`
-- `data/flic_button_data_export_20251127.csv`
-- `data/flic_button_data_export_20260109.csv`
-- `data/g_data_export_20251110.csv`
-- `data/g_data_export_20251127.csv`
-- `data/g_data_export_20260109.csv`
-- `data/md30_export_20251110.csv`
-- `data/md30_export_20251127.csv`
-- `data/md30_export_20260109.csv`
+The system combines:
 
-### Core derived datasets
+* Time-series sensor data
+* Machine learning models
+* Spatial route analysis
+* Interactive visualization tools
 
-- `data/master_timeline_aligned.csv`
-- `data/route_trace_points.csv`
-- `data/event_reason_inference.csv`
-- `data/poc_model_predictions.csv`
+The goal is to support **early hazard detection and better decision-making** for vehicle operations.
 
-### Model benchmark outputs
+---
 
-- `data/multiwindow_model_benchmark.csv`
-- `data/multiwindow_threshold_diagnostics.csv`
-- `data/multiwindow_robust_strategy_benchmark.csv`
-- `data/multiwindow_event_level_benchmark.csv`
-- `data/multiwindow_best_model_predictions.csv`
-- `data/multiwindow_feature_manifest.json`
+## 🧠 Key Features
 
-## Environment Setup
+* 📊 Predicts hazard probability within a future time window (e.g., 60 seconds)
+* ⚠️ Detects anomalies in vehicle and environmental data
+* 🧩 Classifies hazard types (surface, movement, weather, etc.)
+* 🗺️ Interactive map-based hazard replay
+* 📈 Data-driven insights and risk analysis dashboards
 
-Create and activate a virtual environment, then install the project requirements:
+---
+
+## 🛠️ Tech Stack
+
+* **Python** (Pandas, NumPy, Scikit-learn)
+* **Machine Learning**: Random Forest, XGBoost
+* **Visualization**: Plotly, Streamlit
+* **Data Processing**: Time-series alignment, feature engineering
+* **Clustering**: K-Means
+
+---
+
+## ▶️ Run the Project
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-## Reproducing the PoC
-
-There are two levels of reproduction in this repo:
-
-1. rerun the notebooks and research flow
-2. rerun the benchmark and website asset generation
-
-### Notebook and research flow
-
-The main notebook sequence is:
-
-1. `notebooks/01_poc_dataset_merge.ipynb`
-2. `notebooks/02_data_analysis.ipynb`
-3. `notebooks/03_anomaly_detection.ipynb`
-4. `notebooks/04_hazard_prediction.ipynb`
-5. `notebooks/05_reason_inference.ipynb`
-
-Supporting notebooks in `notebooks/` capture additional research, model comparisons, clustering work, and map exploration that were used during the PoC.
-
-### Rebuild the benchmark outputs
-
-From the repository root:
-
-```bash
-python scripts/benchmark_hazard_models.py
-python scripts/build_exhibition_assets.py
-```
-
-These scripts regenerate:
-
-- the 30-second vs 60-second model benchmark tables
-- threshold and event-level evaluation outputs
-- website-ready comparison figures
-- recommended operating-point summary tables
-
-## Run the Streamlit Website
-
-From the repository root:
-
-```bash
-streamlit run app.py
-```
-
-Then open the local URL shown by Streamlit, usually:
-
-```text
-http://localhost:8501
-```
-
-## What the Website Shows
-
-The Streamlit app is a presentation layer over the PoC outputs and is meant for project demo use.
-
-It includes:
-
-- a more visual, less text-heavy dashboard for non-technical viewers
-- a live prediction sandbox where visitors can change a few road-condition features
-- route and hazard overview charts with simple summaries
-- model-backed risk scoring for the next 60 seconds
-- map-based route context and example hazard moments
-
-## Important Notes
-
-- The 60-second prediction window is currently the strongest practical setup in this PoC.
-- This is a research and demonstration system, not a production safety system.
-- Some outputs in `data/` and `reports/` are generated artifacts. If you change notebooks or benchmarking logic, regenerate them before presenting the app.
-
-## Quick Start
-
-If you only want to run the final app:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+---
+
+## 📚 Key Learnings
+
+* Built an **end-to-end ML pipeline** from raw data to deployment
+* Worked with **real-world noisy sensor data**
+* Designed **predictive models for time-based events**
+* Applied **clustering and anomaly detection in practice**
+* Developed **interactive dashboards for non-technical users**
+
+---
+
+## 🏢 Industry Context
+
+This project was conducted in collaboration with a real company as part of an academic-industry project.
+
+The system is a **proof-of-concept (PoC)** and not a production-ready safety system.
+
+---
+
+## 🙏 Credits
+
+Developed as part of a university group project.
+
+My role focused on **data engineering, machine learning, and prediction system development**.
